@@ -16,6 +16,8 @@ The main focus of the project is to explore **probabilistic outcomes and player 
 * Complete Blackjack game logic implemented in Python
 * Interactive command-line gameplay
 * Automated simulations for statistical analysis
+* Interactive bankroll and per-hand betting, including affordability checks for double down
+* Input validation for deck count, hit limit, bankroll, bet, and betting strategy
 * Configurable number of decks (casino shoe)
 * Automatic reshuffling when the deck runs low
 * Standard casino rules for the dealer
@@ -75,7 +77,7 @@ Metrics that can be analyzed include:
 
 ## Interactive Mode
 
-The project also includes a CLI interface that allows a human player to play against the simulated dealer.
+The project also includes a CLI interface that allows a human player to play repeated hands against the simulated dealer while tracking their bankroll. The default starting bankroll is 100 and the default base bet is 10; both can be changed at startup, and the bet can be adjusted before each hand.
 
 The interface displays:
 
@@ -97,7 +99,11 @@ The interface displays:
 
 ```
 blackjack.py
+test_blackjack.py
+blackjack (4).py
 ```
+
+`blackjack.py` is the main executable. `blackjack (4).py` is an alternate standalone version and is not used by the run instructions above.
 
 Main components:
 
@@ -119,7 +125,7 @@ python blackjack.py
 
 You will be prompted to choose between:
 
-1. Interactive gameplay
+1. Interactive gameplay (enter to use the displayed default bankroll and bet)
 2. Simulation mode
 
 Example simulation parameters:
@@ -129,6 +135,12 @@ Example simulation parameters:
 * Initial bankroll
 * Base bet
 * Betting strategy (fixed or martingale)
+
+Run the focused regression tests with:
+
+```bash
+python -m unittest -v
+```
 
 ## Example Use Cases
 
